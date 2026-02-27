@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(45deg, #ff6f91, #ff9671);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #ff4b6e;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #ff4b6e;
+    color: white;
+}
+
+#noBtn {
+    background: #555;
+    color: white;
+}
+
+@keyframes shake {
+    0% { transform: translate(2px, 2px); }
+    25% { transform: translate(-2px, -2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(-2px, 2px); }
+    100% { transform: translate(0px, 0px); }
+}
+
+.shake {
+    animation: shake 0.3s;
+}
+
+.heart {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <div>
+        <button id="yesBtn" onclick="accepted()">Yes 💘</button>
+        <button id="noBtn" onclick="shrinkNo()">No 😢</button>
+    </div>
+</div>
+
+<script>
+
+let noSize = 18;
+let yesSize = 18;
+let attempts = 0;
+
+const messages = [
+    "Are you sure? 🥺",
+    "Please think again 😭",
+    "I'll buy you chocolate 🍫",
+    "Don't break my heart 💔",
+    "Last chance 😩"
+];
+
+function shrinkNo() {
+    attempts++;
+
+    document.getElementById("mainBox").classList.add("shake");
+    setTimeout(() => {
+        document.getElementById("mainBox").classList.remove("shake");
+    }, 300);
+
+    if(attempts <= messages.length){
+        alert(messages[attempts-1]);
+    }
+
+    noSize -= 3;
+    yesSize += 5;
+
+    document.getElementById("noBtn").style.fontSize = noSize + "px";
+    document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+
+    if(attempts > 4){
+        document.getElementById("noBtn").style.display = "none";
+    }
+}
+
+function accepted() {
+    document.body.innerHTML = `
+        <h1 style="color:white; font-size:40px;">
+        💖 Yessss! Forever Starts Now 💍❤️
+        </h1>
+    `;
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
